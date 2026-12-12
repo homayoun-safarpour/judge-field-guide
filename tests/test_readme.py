@@ -13,17 +13,17 @@ def test_readme_spoken_h1_is_judge_map():
     assert "judge-field-guide" in README
 
 
-def test_readme_first_screen_matches_top100_craft():
+def test_readme_opens_with_a_reproducible_example():
     pip_at = README.find("pip install")
-    interview_at = README.find("Interview pack")
-    assert 0 <= pip_at < interview_at
+    notes_at = README.find("docs/INTERVIEW.md")
+    assert 0 <= pip_at < notes_at
     head = "\n".join(README.splitlines()[:28])
     assert "# judge-map" in head
     assert "git clone https://github.com/homayoun-safarpour/judge-field-guide" in head
     assert "pip install -e" in head
     assert "examples/dead_slice.json" in head
     assert "Dead: dead-one, timeout-one" in head
-    assert "Interview pack" not in head
+    assert "docs/INTERVIEW.md" not in head
     assert "\u2014" not in head
 
 

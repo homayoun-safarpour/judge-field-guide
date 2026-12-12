@@ -1,14 +1,14 @@
 # judge-map
 
-**Curated tool lists go stale: links die, and nobody notices until a reader hits a 404.**
+[Browse the registry](data/registry.json) of 20 open-source tools for evaluating language models and their judges.
+
+The registry includes a short reason to look at each tool and the date someone last checked it. If you have a useful addition, [suggest one entry](https://github.com/homayoun-safarpour/judge-field-guide/issues/1).
+
+### What happens when a link dies?
+
+This offline example simulates three responses. Only one link works.
 
 [![CI](https://github.com/homayoun-safarpour/judge-field-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/homayoun-safarpour/judge-field-guide/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-
-LLM-as-judge tools: link-checked map of tools for language-model judges, with a checker that names dead links (exit 0 or 2).
-
-judge-field-guide is a map of 20 open-source tools for language-model judges, kept as one JSON file with a tested link checker. We built it because the links in a curated list stop working over time, and a reader usually finds a dead link before the maintainer does. Given a registry file, the checker sends a HEAD request to each URL, follows redirects and counts a final status from 200 to 299 as alive, while a redirect it could not follow (a loop or a 304), an error status or no answer counts as dead. It prints each entry with its HTTP status and returns exit 0 when every link is alive or 2 when any is dead, so that CI names the dead entries.
 
 ```bash
 git clone https://github.com/homayoun-safarpour/judge-field-guide
@@ -31,7 +31,7 @@ That command exits 2. `--stub-status` replaces the network with a fixed map of U
 
 ![judge-field-guide: tool registry is checked by one HEAD request per link; the result is DEAD LINKS with exit 2](docs/readme-flow.svg)
 
-[How it works](#how-it-works) · [Results](#what-each-result-means) · [Limits](#limits) · [Interview pack](docs/INTERVIEW.md) · Part of [a small open stack for checking AI agents and their judges](https://homayoun-safarpour.github.io)
+[How it works](#how-it-works) · [Exit codes](#what-each-result-means) · [Limits](#limits) · [More projects](https://homayoun-safarpour.github.io/#projects)
 
 ## What each result means
 
@@ -53,7 +53,7 @@ An exit 0 shows that each URL answered on the day of the run. It does not show t
 | You want a judge or a judge metric itself | No. Use [judge-reliability-kit](https://github.com/homayoun-safarpour/judge-reliability-kit) or [judge-drift-sentinel](https://github.com/homayoun-safarpour/judge-drift-sentinel) |
 | You need to know whether a linked tool works | No. The checker only tests that the URL answers |
 
-Interview pack: [docs/INTERVIEW.md](docs/INTERVIEW.md).
+[How to check a registry entry](docs/INTERVIEW.md).
 
 ## The problem
 
